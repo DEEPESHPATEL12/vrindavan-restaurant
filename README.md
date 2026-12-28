@@ -2,6 +2,8 @@
 
 Customers browse a 148-dish menu, sign up, place an order and follow it. The kitchen moves orders along and edits the menu.
 
+**Live site: [vrindavan-restaurant.onrender.com](https://vrindavan-restaurant.onrender.com)** (it sleeps when nobody visits, so the first load can take about a minute)
+
 ![Home page with a large thali on yellow](docs/home.png)
 
 ![Kitchen screen with a new order](docs/kitchen.png)
