@@ -77,7 +77,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const phone = cleanPhone(process.env.ADMIN_PHONE || '9000000000');
     const password = process.env.ADMIN_PASSWORD || randomBytes(6).toString('hex');
     store.addUser('Kitchen', phone, await hashPassword(password), 'admin');
-    console.log(`\nKitchen login created. Save it, it is shown only once:\n  Mobile number: ${phone}\n  Password:      ${process.env.ADMIN_PASSWORD ? '(from your .env file)' : password}\n`);
+    console.log(`\nKitchen login created. Save it, it is shown only once:\n  Mobile number: ${phone}\n  Password:      ${process.env.ADMIN_PASSWORD ? '(the ADMIN_PASSWORD you set)' : password}\n`);
   }
   const port = process.env.PORT || 3000;
   createApp(store).listen(port, () => console.log(`Open http://localhost:${port}`));

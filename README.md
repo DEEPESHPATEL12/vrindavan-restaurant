@@ -15,6 +15,12 @@ Needs [Node.js](https://nodejs.org) 22.13 or newer. There are no packages to ins
 
 The first start creates the database and prints the kitchen login in the terminal. Save it. To choose your own, copy `.env.example` to `.env` and set it before the first start. To begin again with an empty database, stop the server and delete the `data` folder.
 
+## Put it online
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/DEEPESHPATEL12/vrindavan-restaurant)
+
+`render.yaml` sets up everything on Render's free plan. The kitchen password is made for you: find `ADMIN_PASSWORD` under the service's Environment page. On the free plan the site sleeps when nobody visits, and its database starts again from empty after each sleep, so accounts and orders are only kept for a short time.
+
 ## How it is built
 
 | Layer | What is used |
