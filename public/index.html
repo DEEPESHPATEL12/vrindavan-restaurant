@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vrindavan Restaurant food ordering</title>
+<meta name="description" content="A food ordering website for Vrindavan Restaurant, an Indian restaurant with an all-vegetarian menu. Visitors browse the menu by section, fill a cart, sign in, place an order and follow its progress. A kitchen screen moves orders along and edits the menu. White and yellow, with a large steel thali at the top.">
+<meta name="description" content="Order vegetarian thali, paneer, dal, tandoori breads and more online from Vrindavan Restaurant.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header id="top">
+  <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="40" height="40"><span data-shop="name">Vrindavan Restaurant</span></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#popular">Popular</a><a href="#offers">Offers</a><a href="#menu">Menu</a><a href="#about">About us</a><a href="#delivery">Delivery</a><a href="#project">Project</a><a href="#kitchen" id="kitchenLink" hidden>Kitchen</a><a href="#my-orders" id="accountLink">Sign in</a>
+  </nav>
+  <button class="cart" type="button" data-open-cart>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.6l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg>
+    Cart <span id="count" hidden></span>
+  </button>
+  <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<main id="main" tabindex="-1">
+<div id="shopView">
+  <section class="hero">
+    <div>
+      <h1>A full thali, brought hot to your door</h1>
+      <p>Dal, sabji, paneer, raita, rice, four chapatis and a sweet. That's Vrindavan's thali, for <span id="heroPrice">₹150</span>.</p>
+      <form id="heroSearch" role="search">
+        <label class="sr" for="heroWord">Search for a dish</label>
+        <input id="heroWord" type="search" autocomplete="off" placeholder="Search for paneer, dal, naan">
+        <button class="btn">Search</button>
+      </form>
+      <a class="more" href="#menu">See the full menu</a>
+    </div>
+    <img src="img/thali.svg" alt="A steel thali with dal, sabji, paneer, raita, gulab jamun, rice and chapatis" width="1210" height="1210" fetchpriority="high">
+  </section>
+
+  <section class="tiles" aria-labelledby="tilesTitle">
+    <h2 id="tilesTitle">What are you craving?</h2>
+    <div id="tiles"></div>
+  </section>
+
+  <section class="facts" aria-label="Ordering at a glance">
+    <p><b>Open every day</b><span id="hours"></span></p>
+    <p><b id="speed"></b><span id="fee"></span></p>
+    <p><b>Pay on delivery</b><span>Nothing to pay online</span></p>
+  </section>
+
+  <section id="popular" class="band">
+    <h2>Popular dishes</h2>
+    <p class="lead">Not sure what to order? Start with one of these.</p>
+    <div class="cards" id="popularList"></div>
+  </section>
+
+  <section id="offers" class="band">
+    <div class="offers">
+      <div class="combo" id="featured"></div>
+      <div>
+        <h2>Offers</h2>
+        <div id="coupons"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="band">
+    <h2>Full menu</h2>
+    <p class="lead"><span class="mark veg" aria-hidden="true"></span> Every dish is vegetarian.</p>
+    <div class="tools">
+      <div class="field"><label for="search">Search dishes</label><input id="search" type="search" autocomplete="off" placeholder="Paneer, dal, naan"></div>
+    </div>
+    <div class="split">
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <div><p class="sr" id="found" role="status"></p><div id="menuList"></div></div>
+    </div>
+  </section>
+
+  <section id="about" class="band">
+    <div class="about">
+      <div>
+        <h2>Vegetarian from starters to sweets</h2>
+        <p>Our menu has <span id="dishCount"></span> dishes and all of them are vegetarian. Have a tawa roti with dal, share a paneer sabji, or let the thali decide for you.</p>
+        <p>The sections keep their dhaba names, so look for breads under Tandoor se, vegetables under Mandi se and sweets under Kuch meetha.</p>
+      </div>
+      <img src="img/thali.svg" alt="" width="400" height="400" loading="lazy">
+    </div>
+    <h3>What customers say</h3>
+    <div id="reviews"></div>
+  </section>
+
+  <section id="delivery" class="band">
+    <h2>Where we deliver</h2>
+    <div class="where">
+      <div>
+        <form id="pinForm" novalidate>
+          <label for="pinCheck">Check your PIN code</label>
+          <div class="join"><input id="pinCheck" inputmode="numeric" maxlength="6" autocomplete="postal-code" aria-describedby="pinResult"><button class="btn">Check</button></div>
+          <p id="pinResult" role="status"></p>
+        </form>
+        <ul id="areas"></ul>
+      </div>
+      <address>
+        <h3>Visit or call</h3>
+        <p data-shop="address"></p>
+        <p><a id="phone" href="#delivery"></a></p>
+        <p id="hours2"></p>
+        <p><a id="map" href="#delivery" target="_blank" rel="noopener">Open in Google Maps</a></p>
+      </address>
+    </div>
+  </section>
+
+  <section id="project" class="band">
+    <h2>How this project is built</h2>
+    <p class="lead">Vrindavan Restaurant is a full-stack portfolio project, from the database to the kitchen screen.</p>
+    <dl>
+      <div><dt>Frontend</dt><dd>HTML, CSS and JavaScript modules with no framework. Works on phones, by keyboard and with reduced motion.</dd></div>
+      <div><dt>Backend</dt><dd>A Node.js JSON API. The server works out every bill itself and never trusts a price from the browser.</dd></div>
+      <div><dt>Database</dt><dd>SQLite with six tables. Each order keeps the prices it was placed at, even if the menu changes later.</dd></div>
+      <div><dt>Accounts</dt><dd>Hashed passwords, private login sessions, a limit on failed sign-ins, and separate customer and kitchen access.</dd></div>
+      <div><dt>Orders</dt><dd>Customers follow an order from placed to delivered while the kitchen moves it along on its own screen.</dd></div>
+      <div><dt>Tests</dt><dd>Automated tests cover accounts, ordering, permissions, reviews and menu editing.</dd></div>
+    </dl>
+  </section>
+</div>
+<section id="ordersView" class="band view" hidden></section>
+<section id="kitchenView" class="band view" hidden></section>
+</main>
+
+<footer>
+  <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="40" height="40"><span data-shop="name">Vrindavan Restaurant</span></a>
+  <p class="keys"><span class="mark veg" aria-hidden="true"></span>All dishes vegetarian</p>
+</footer>
+
+<button class="bar" id="bar" type="button" data-open-cart hidden></button>
+<p class="toast" id="toast" role="status"></p>
+
+<dialog id="drawer" aria-labelledby="drawerTitle">
+  <div class="head"><h2 id="drawerTitle" tabindex="-1">Your cart</h2><button type="button" class="x" id="close" aria-label="Close cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+
+  <div id="stepCart" class="step"></div>
+
+  <form id="stepDetails" class="step" novalidate hidden>
+    <div class="scrolls">
+      <div class="problem" id="details-problem" role="alert" tabindex="-1" hidden></div>
+      <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="d-name-error" required><p class="err" id="d-name-error"></p></div>
+      <div class="field"><label for="tel">Mobile number</label><input id="tel" name="phone" type="tel" autocomplete="tel" maxlength="16" aria-describedby="phone-hint d-phone-error" required><p class="hint" id="phone-hint">10 digits. The rider calls this number.</p><p class="err" id="d-phone-error"></p></div>
+      <div class="field"><label for="addr">Flat or house, building and street</label><textarea id="addr" name="address" rows="2" autocomplete="street-address" maxlength="240" aria-describedby="d-address-error" required></textarea><p class="err" id="d-address-error"></p></div>
+      <div class="field"><label for="pin">PIN code</label><input id="pin" name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" aria-describedby="pin-hint d-pin-error" required><p class="hint" id="pin-hint"></p><p class="err" id="d-pin-error"></p></div>
+      <div class="field"><label for="note">Landmark or note for the kitchen (optional)</label><input id="note" name="note" maxlength="200"></div>
+    </div>
+    <div class="foot"><p class="hint" id="payNote" role="status"></p><button class="btn wide" id="pay"></button><button type="button" class="plain" data-step="cart">Back to cart</button></div>
+  </form>
+
+  <form id="stepAccount" class="step" novalidate hidden>
+    <div class="scrolls">
+      <p id="accountIntro"></p>
+      <div class="problem" id="account-problem" role="alert" tabindex="-1" hidden></div>
+      <div class="field" id="accountName"><label for="a-name">Name</label><input id="a-name" name="name" autocomplete="name" maxlength="80" aria-describedby="a-name-error"><p class="err" id="a-name-error"></p></div>
+      <div class="field"><label for="a-phone">Mobile number</label><input id="a-phone" name="phone" type="tel" autocomplete="username" maxlength="16" aria-describedby="a-phone-error"><p class="err" id="a-phone-error"></p></div>
+      <div class="field"><label for="a-password">Password</label><input id="a-password" name="password" type="password" maxlength="100" aria-describedby="a-password-hint a-password-error"><p class="hint" id="a-password-hint">At least 8 characters</p><p class="err" id="a-password-error"></p></div>
+    </div>
+    <div class="foot"><button class="btn wide" id="accountGo"></button><button type="button" class="plain" id="accountSwap"></button></div>
+  </form>
+
+  <div id="stepDone" class="step" hidden></div>
+</dialog>
+
+<noscript><p class="sample">Please turn on JavaScript to see the menu and order.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
